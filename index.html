@@ -5288,9 +5288,9 @@ if(BOT.lv){x.textAlign='left';x.font='bold 11px sans-serif';x.fillStyle='rgba(25
   if(TM){enemyName='';playerName=''}
   const eModified=!PT&&dMod&&EDIT_ROLE==='npc'?' '+T('(수정됨)'):'';
   const pModified=!PT&&dMod&&EDIT_ROLE==='player'?' '+T('(수정됨)'):'';
-  if(playerName&&!PT/* 181: 플레이테스트 빌드는 화면 위쪽 ‘내 클래스·상대할 적 클래스’ 줄을 안 그려요 */){const tx=Tf('내 클래스: {0}',T(playerName)+pModified),lx=FX+8;
+  if(playerName){const tx=Tf('내 클래스: {0}'/* 182: 플레이테스트에서도 ‘내 클래스·상대할 적 클래스’ 줄은 그대로 보여요(181에서 숨겼던 것을 되돌림) */,T(playerName)+pModified),lx=FX+8;
    cached('pcClassLabel',lx,10,300,18,tx+'|'+lx,()=>{x.textAlign='left';x.font='bold 11px sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText(tx,lx,24,300)})}
-  if(enemyName&&!PT){const tx=Tf('상대할 적 클래스: {0}',T(enemyName)+eModified),rx=FX+FW-(mobile?70:8);
+  if(enemyName){const tx=Tf('상대할 적 클래스: {0}',T(enemyName)+eModified),rx=FX+FW-(mobile?70:8);
    cached('npcClassLabel',rx-300,10,300,18,tx+'|'+rx,()=>{x.textAlign='right';x.font='bold 11px sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText(tx,rx,24,300)})}
  }
 if(!PT&&!TM){const tx=Tf('내 최근 반응 {0}% · 적 스태미나 {1}/{2} · 연속 {3} · 읽음 {4} · 적 AI {5}{6}',pR*100|0,nc.sta|0,nc.msta|0,nc.chain,nc.rd||'-',T(nc.hl?'회복':nc.mode=='approach'?'접근':'도망'),nc.dcd>0?Tf(' · 적 대쉬 {0}s',nc.dcd.toFixed(1)):'');cached('dbg',FX,428,VW-FX,20,tx,()=>{x.textAlign='left';x.font='11px sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText(tx,FX,442)})}
